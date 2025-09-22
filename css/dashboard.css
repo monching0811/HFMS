@@ -1,0 +1,974 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap");
+
+body {
+  font-family: "Roboto", sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Core Layout */
+.dashboard-container {
+  display: flex;
+  min-height: calc(100vh - 80px);
+  background-color: #f0f2f5;
+}
+
+.top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background-color: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  height: 40px;
+  margin-right: 15px;
+}
+
+.top-header h1 {
+  font-size: 24px;
+  color: #005f73;
+  margin: 0;
+}
+
+.user-info-container {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.bell-icon {
+  font-size: 24px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+/* Bell Icon Hover */
+.bell-icon:hover {
+  color: #005f73;
+}
+
+/* User Profile Dropdown */
+.profile-dropdown {
+  position: relative;
+  cursor: pointer;
+}
+
+.profile-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: color 0.3s ease;
+}
+
+/* Profile Info Hover */
+.profile-dropdown:hover .profile-info {
+  color: #005f73;
+}
+
+.profile-name {
+  font-weight: bold;
+  color: #005f73;
+}
+
+.profile-icon {
+  font-size: 10px;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background-color: #fff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  border-radius: 5px;
+  min-width: 150px;
+  z-index: 1000;
+}
+
+.profile-dropdown.active .dropdown-menu {
+  display: block;
+}
+
+/* Hover for dropdown menu links */
+.dropdown-menu a.dropdown-item {
+  display: block;
+  padding: 10px 15px;
+  text-decoration: none;
+  color: #333;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.dropdown-menu a.dropdown-item:hover {
+  background-color: #e6f7ff;
+  color: #005f73;
+}
+
+/* Notifications */
+.notification-icon {
+  position: relative;
+  cursor: pointer;
+  font-size: 24px;
+  margin-right: 20px;
+}
+
+.notification-count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background-color: #dc3545;
+  color: white;
+  border-radius: 50%;
+  padding: 3px 6px;
+  font-size: 12px;
+  font-weight: bold;
+  display: none;
+}
+
+.notifications-dropdown {
+  display: none;
+  position: absolute;
+  top: 60px;
+  right: 20px;
+  width: 300px;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+}
+
+.notifications-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.notifications-header h4 {
+  margin: 0;
+}
+
+#mark-all-read {
+  font-size: 12px;
+  color: #005f73;
+  text-decoration: none;
+}
+
+#notification-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#notification-list li {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+#notification-list li:last-child {
+  border-bottom: none;
+}
+
+#notification-list li.unread {
+  background-color: #e6f7ff;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 250px;
+  padding: 20px;
+  background-color: #fff;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar a {
+  display: flex;
+  align-items: center;
+  padding: 12px 10px;
+  margin-bottom: 10px;
+  text-decoration: none;
+  color: #333;
+  border-radius: 8px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.sidebar a .icon {
+  font-size: 20px;
+  margin-right: 10px;
+}
+
+/* Active sidebar link */
+.sidebar a.active {
+  background-color: #e6f7ff;
+  color: #005f73;
+  font-weight: bold;
+}
+
+/* Hover for sidebar links */
+.sidebar a:hover {
+  background-color: #e6f7ff;
+  color: #005f73;
+}
+
+/* Main Content */
+.main-content {
+  flex-grow: 1;
+  padding: 20px;
+}
+
+.card {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+.welcome-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.welcome-card h2,
+.card h2 {
+  color: #005f73;
+}
+
+/* Filter Bar */
+.filter-container {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+#search-bar,
+#status-filter {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+/* Unified Button Styles */
+.quick-actions button,
+.view-details-btn,
+.submit-button,
+.back-button,
+.print-btn {
+  padding: 12px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  margin-right: 10px;
+  transition: background-color 0.3s ease;
+}
+
+.quick-actions button,
+.view-details-btn {
+  padding: 10px 20px;
+  font-size: 14px;
+  background-color: #28a745;
+  color: white;
+}
+.quick-actions button:hover,
+.view-details-btn:hover {
+  background-color: #005f73;
+  color: white;
+}
+
+.submit-button {
+  background-color: #28a745;
+  color: white;
+}
+
+.back-button {
+  background-color: #dc3545;
+  color: white;
+}
+.back-button:hover {
+  background-color: #4b0e12;
+  color: white;
+}
+
+.print-btn {
+  background-color: #6c757d;
+  color: white;
+}
+
+/* Unified Hover for all Buttons */
+.submit-button:hover,
+.print-btn:hover {
+  background-color: #005f73;
+  color: white;
+}
+
+/* Table */
+.requests-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.requests-table th,
+.requests-table td {
+  border: 1px solid #ddd;
+  padding: 12px;
+  text-align: left;
+}
+
+.requests-table th {
+  background-color: #f2f2f2;
+  color: #555;
+  font-weight: normal;
+}
+
+/* Hover effect for table rows */
+.requests-table tbody tr:hover {
+  background-color: #e6f7ff;
+  cursor: pointer;
+}
+
+/* Submit Request Form Styling */
+.submit-request-card {
+  max-width: 800px;
+  margin: auto;
+}
+
+.submit-request-card h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #005f73;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.success-message {
+  background-color: #d4edda;
+  color: #155724;
+  padding: 15px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.error-message {
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 15px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+.history-table th,
+.history-table td {
+  padding: 10px;
+  border: 1px solid #ddd;
+  text-align: left;
+}
+
+.history-table th {
+  background-color: #f2f2f2;
+  font-weight: bold;
+}
+
+/* Print styles */
+@media print {
+  /* Hide the header and the sidebar */
+  .top-header,
+  .sidebar,
+  .action-buttons {
+    display: none !important;
+  }
+
+  /* Adjust the main content for print layout */
+  .main-content {
+    flex-grow: 1;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  .dashboard-container {
+    display: block;
+  }
+
+  body {
+    background-color: #fff;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Make the card and print container fill the page */
+  .request-details-card,
+  .print-container {
+    width: 100%;
+    padding: 0;
+    box-shadow: none;
+    border: none;
+  }
+
+  /* Style for formal look */
+  .request-details-card h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 20px;
+    color: #000;
+  }
+
+  .details-section,
+  .description-section,
+  .history-section,
+  .attachment-section {
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+  }
+
+  .history-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .history-table th,
+  .history-table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    font-size: 12px;
+  }
+
+  .status-badge {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+
+  /* Ensure no page breaks inside a table or section */
+  table,
+  .details-section,
+  .description-section,
+  .history-section {
+    page-break-inside: avoid;
+  }
+}
+/* Minimal Animations for Dashboard Components */
+
+/* Smooth transitions for all general interactive elements */
+.sidebar a,
+.sidebar a span,
+.card,
+.submit-button,
+.back-button,
+.profile-dropdown {
+  transition: all 0.3s ease-in-out;
+}
+
+/* Smooth hover and active states for sidebar links */
+.sidebar a:hover {
+  background-color: #e0e0e0;
+  color: #005f73;
+  transform: translateX(5px);
+}
+
+.sidebar a.active {
+  background-color: #0077b6;
+  color: #fff;
+  border-left: 5px solid #005f73;
+}
+
+/* Subtle "lift" effect on cards when hovered */
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Button animations for hover and active states */
+.submit-button:hover,
+.back-button:hover {
+  transform: scale(1.02);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Rotate the profile icon when the dropdown is active */
+.profile-dropdown.active .profile-icon {
+  transform: rotate(180deg);
+}
+
+/* Smooth fade-in for the profile dropdown menu */
+.profile-dropdown .dropdown-menu {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: visibility 0s, opacity 0.3s ease-in-out,
+    transform 0.3s ease-in-out;
+}
+
+.profile-dropdown.active .dropdown-menu {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Animation for page load */
+@keyframes fadeInSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Apply the animation to the main dashboard container */
+.dashboard-container {
+  animation: fadeInSlideUp 0.8s ease-out;
+}
+/* --- Button Styles for Formal Appearance --- */
+
+.action-btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.9em;
+  font-weight: bold;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  margin-right: 10px; /* Space between buttons */
+  text-decoration: none; /* For download button */
+  display: inline-block; /* For download button to behave like a block */
+  text-align: center;
+}
+
+/* Primary Button (e.g., Approve) */
+.primary-btn {
+  background-color: #28a745; /* Green */
+  color: white;
+}
+
+.primary-btn:hover {
+  background-color: #218838; /* Darker Green */
+}
+
+/* Danger Button (e.g., Reject) */
+.danger-btn {
+  background-color: #dc3545; /* Red */
+  color: white;
+}
+
+.danger-btn:hover {
+  background-color: #c82333; /* Darker Red */
+}
+
+/* Download Button */
+.download-btn {
+  background-color: #007bff; /* Blue */
+  color: white;
+}
+
+.download-btn:hover {
+  background-color: #0056b3; /* Darker Blue */
+}
+
+/* Back button in details view */
+.request-details-section .back-button {
+  display: inline-block;
+  background-color: #6c757d; /* Gray */
+  color: white;
+  padding: 8px 15px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 0.9em;
+  margin-bottom: 20px;
+  transition: background-color 0.3s ease;
+}
+
+.request-details-section .back-button:hover {
+  background-color: #5a6268; /* Darker Gray */
+}
+/* ---------------------------------- */
+/* Modal Styles for Actions */
+/* ---------------------------------- */
+
+.modal {
+  display: none; /* Hidden by default */
+  position: fixed; /* Stay in place */
+  z-index: 100; /* Sit on top */
+  left: 0;
+  top: 0;
+  width: 100%; /* Full width */
+  height: 100%; /* Full height */
+  overflow: auto; /* Enable scroll if needed */
+  background-color: rgba(0, 0, 0, 0.6); /* Black w/ opacity */
+  backdrop-filter: blur(5px);
+  padding-top: 50px;
+}
+
+.modal-content {
+  background-color: #fff;
+  margin: 5% auto; /* 5% from the top and centered */
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  width: 80%; /* Could be more or less, depending on screen size */
+  max-width: 500px;
+  position: relative;
+  animation-name: animatetop;
+  animation-duration: 0.4s;
+}
+
+/* Add Animation */
+@keyframes animatetop {
+  from {
+    top: -300px;
+    opacity: 0;
+  }
+  to {
+    top: 0;
+    opacity: 1;
+  }
+}
+
+.modal-content h2 {
+  color: #333;
+  font-size: 1.5em;
+  margin-bottom: 10px;
+}
+
+.modal-content p {
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.close-btn {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+  position: absolute;
+  top: 10px;
+  right: 15px;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+  color: #333;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: #555;
+}
+
+.form-group textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  resize: vertical;
+  font-family: inherit;
+  box-sizing: border-box; /* Ensures padding doesn't affect total width */
+}
+
+#modal-submit-btn {
+  background-color: #007bff;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1em;
+  transition: background-color 0.3s ease;
+  width: 100%;
+}
+
+#modal-submit-btn:hover {
+  background-color: #0056b3;
+}
+/* Styles for the Budget Management Page */
+
+/* Table and filter container styling */
+.department-budget-table {
+  padding: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  background-color: #ffffff;
+  border-radius: 8px;
+}
+
+.filter-container {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.filter-container input,
+.filter-container select {
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+
+/* Table styling for both upcoming payments and budgets */
+table.requests-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.requests-table th,
+.requests-table td {
+  text-align: left;
+  padding: 12px 15px;
+  border-bottom: 1px solid #ddd;
+}
+
+.requests-table thead tr {
+  background-color: #f2f2f2;
+  color: #333;
+}
+
+.requests-table tbody tr:hover {
+  background-color: #f5f5f5;
+}
+
+.requests-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Action buttons and status indicators */
+.table-actions a {
+  padding: 8px 12px;
+  border-radius: 5px;
+  text-decoration: none;
+  color: white;
+  font-size: 0.9em;
+  margin-right: 10px;
+}
+
+.table-actions .edit-btn {
+  background-color: #0077b6; /* This is the new blue color for the Edit button */
+}
+
+.table-actions .view-btn {
+  background-color: #28a745; /* This remains the green color for the View Details button */
+}
+
+.status-on-track {
+  color: #27ae60;
+  font-weight: bold;
+}
+
+.status-over-budget {
+  color: #c0392b;
+  font-weight: bold;
+}
+
+.no-data {
+  text-align: center;
+  font-style: italic;
+  color: #888;
+}
+
+/* Other specific styles from previous versions */
+.card.over-budget {
+  border-left: 5px solid #e74c3c;
+}
+
+.button-container {
+  margin-bottom: 20px;
+}
+
+.submit-button {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #28a745; /* Changed from #3498db to match view-btn */
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  font-size: 1rem;
+  text-align: center;
+}
+
+.submit-button:hover {
+  background-color: #218838; /* A darker shade of green for the hover effect */
+}
+/* Modal Styles */
+.modal {
+  display: none; /* Hidden by default */
+  position: fixed; /* Stay in place */
+  z-index: 1000; /* Sit on top */
+  left: 0;
+  top: 0;
+  width: 100%; /* Full width */
+  height: 100%; /* Full height */
+  overflow: auto; /* Enable scroll if needed */
+  background-color: rgba(0, 0, 0, 0.4); /* Black w/ opacity */
+  padding-top: 60px;
+}
+
+.modal-content {
+  background-color: #fefefe;
+  margin: 5% auto; /* 5% from the top and centered */
+  padding: 20px;
+  border: 1px solid #888;
+  width: 80%; /* Could be more or less, depending on screen size */
+  max-width: 500px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+  position: relative;
+}
+
+.close-button {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.close-button:hover,
+.close-button:focus {
+  color: black;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.form-actions {
+  margin-top: 20px;
+  text-align: right;
+}
+
+/* You already have .submit-button and .cancel-link styles. They will work here. */
+/* Add to dashboard.css */
+
+.chart-container {
+  padding: 20px;
+}
+
+.chart-container canvas {
+  max-height: 400px; /* Optional: Sets a max height for the chart */
+}
+/* Styles for the Itemized Breakdown table */
+.item-table {
+  width: 100%;
+  border-collapse: collapse; /* This merges cell borders */
+  margin-top: 10px;
+}
+
+.item-table th,
+.item-table td {
+  border: 1px solid #ddd;
+  padding: 12px;
+  text-align: left;
+}
+
+.item-table th {
+  background-color: #f4f7f9;
+  font-weight: bold;
+}
+
+.item-table tr:nth-child(even) {
+  background-color: #f9f9f9; /* Zebra-striping for better readability */
+}
+
+/* Ensure proper layout for the table itself */
+.details-section table {
+  display: table;
+}
+/* Styles for a clean key-value grid layout */
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-top: 15px;
+}
+
+.details-grid .detail-item {
+  background-color: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  padding: 15px;
+}
+
+.details-grid .detail-item strong {
+  display: block;
+  color: #495057;
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+.details-grid .detail-item p {
+  margin: 0;
+  color: #212529;
+}
+.status-badge.status-disbursed {
+  color: #0f0101;
+}
